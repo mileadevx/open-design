@@ -23,7 +23,7 @@ permissions:
 jobs:
   gate:
     if: github.repository == 'nexu-io/open-design'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Check for un-landed backports
         env:

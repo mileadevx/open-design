@@ -24,7 +24,7 @@ jobs:
       github.event.pull_request.merged == true
       && github.repository == 'nexu-io/open-design'
       && (github.event.action == 'closed' || startsWith(github.event.label.name, 'backport '))
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/create-github-app-token@v2
         id: app

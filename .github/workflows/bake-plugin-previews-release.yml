@@ -32,7 +32,7 @@ jobs:
     # straight to main and bypass the release back-merge/review path. Hard-gate
     # the whole job to release branches.
     if: ${{ startsWith(github.ref, 'refs/heads/release/') }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     steps:
       - name: Checkout

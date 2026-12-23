@@ -87,7 +87,7 @@ env:
 jobs:
   plan:
     name: Resolve published prerelease targets
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       mac_arm64: ${{ steps.plan.outputs.mac_arm64 }}
       mac_x64: ${{ steps.plan.outputs.mac_x64 }}

@@ -266,7 +266,7 @@ jobs:
     name: Notify Feishu on canary failure
     needs: smoke
     if: ${{ always() && github.event_name != 'workflow_dispatch' && needs.smoke.result == 'failure' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout notifier
         uses: actions/checkout@v6.0.2

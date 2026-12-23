@@ -35,7 +35,7 @@ concurrency:
 jobs:
   gc:
     name: GC orphaned preview clips
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - name: Checkout

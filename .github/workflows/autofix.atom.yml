@@ -19,7 +19,7 @@ jobs:
   autofix:
     name: Apply handoff fixes
     if: ${{ github.repository == 'nexu-io/open-design' && github.event.workflow_run.event == 'pull_request' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
 
     steps:

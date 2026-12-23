@@ -360,7 +360,7 @@ jobs:
   metadata:
     name: Prepare beta metadata
     if: github.repository == 'nexu-io/open-design'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       RELEASE_PUBLIC_ORIGIN: ${{ inputs.release_public_origin != '' && inputs.release_public_origin || vars.CLOUDFLARE_R2_RELEASES_PUBLIC_ORIGIN }}
       OPEN_DESIGN_BETA_METADATA_URL: ${{ inputs.release_public_origin != '' && inputs.release_public_origin || vars.CLOUDFLARE_R2_RELEASES_PUBLIC_ORIGIN }}/beta/latest/metadata.json
@@ -477,7 +477,7 @@ jobs:
   typecheck:
     name: Validate web types independently
     needs: metadata
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - name: Checkout build commit
@@ -1487,7 +1487,7 @@ jobs:
     name: Build beta linux_x64
     needs: metadata
     if: ${{ inputs.enable_linux_x64 }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       RELEASE_COMMIT: ${{ needs.metadata.outputs.commit }}
       # Keep JSON as environment data; tools-pack owns endpoint validation and precedence.
@@ -1620,7 +1620,7 @@ jobs:
         (!inputs.enable_mac_x64 || needs.build_mac_x64.result == 'success') &&
         (!inputs.enable_linux_x64 || needs.build_linux_x64.result == 'success')
       }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       release_state: ${{ steps.outputs.outputs.release_state }}
       version_metadata_url: ${{ steps.outputs.outputs.version_metadata_url }}

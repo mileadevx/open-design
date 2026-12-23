@@ -32,7 +32,7 @@ jobs:
     # never a push or manual dispatch — so a non-PR run can't reach the App-token /
     # merge steps below.
     if: ${{ github.repository == 'nexu-io/open-design' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_branch == 'chore/plugin-previews' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/create-github-app-token@v2
         id: app
