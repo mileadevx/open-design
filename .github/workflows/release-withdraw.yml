@@ -95,7 +95,7 @@ jobs:
   # withdrawal that quietly did nothing reads as "handled".
   guard:
     name: validate request
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Assert the dispatch ref is main
         env:
@@ -157,7 +157,7 @@ jobs:
   withdraw:
     name: withdraw the cut
     needs: guard
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/create-github-app-token@v2
         id: app

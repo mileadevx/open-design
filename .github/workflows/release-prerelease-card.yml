@@ -79,7 +79,7 @@ jobs:
   card:
     name: Track prerelease on one Feishu card
     if: github.repository == 'nexu-io/open-design'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Long enough to outlive the slowest lane it watches (mac Intel build ~33
     # min, P0 Functional E2E, then the packaged smoke after publish), with the
     # watcher's own budget set below it so the card gets a final "timed out"
@@ -213,7 +213,7 @@ jobs:
         github.repository == 'nexu-io/open-design' &&
         !(needs.card.result == 'success' && needs.card.outputs.delivered == 'true')
       }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     env:
       # The OTHER bot, on purpose. The card posts through the Feishu application

@@ -34,7 +34,7 @@ jobs:
   pack:
     name: export render pack
     if: github.repository == 'nexu-io/open-design' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     # Preview bytes are published below a commit-addressed immutable prefix.
     # Pin the complete browser/font/system environment so rerunning one commit
     # cannot produce different pixels after a runner-image update.
@@ -99,7 +99,7 @@ jobs:
     name: publish to R2
     needs: pack
     if: github.repository == 'nexu-io/open-design' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     environment: release
     steps:

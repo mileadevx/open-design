@@ -168,7 +168,7 @@ jobs:
   metadata:
     name: Prepare release metadata
     if: github.repository == 'nexu-io/open-design'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
@@ -272,7 +272,7 @@ jobs:
     name: Verify build (typecheck + tests)
     needs: metadata
     if: ${{ needs.metadata.outputs.run_prepublish_jobs == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -932,7 +932,7 @@ jobs:
     # Keep the job definition in place so the Linux lane can be re-enabled once
     # the containerized pnpm bootstrap is fixed and reviewed.
     if: ${{ needs.metadata.outputs.run_prepublish_jobs == 'true' && vars.ENABLE_STABLE_LINUX == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -1096,7 +1096,7 @@ jobs:
         needs.build_win.result == 'success' &&
         (needs.build_linux.result == 'success' || needs.build_linux.result == 'skipped')
       }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version_metadata_url: ${{ steps.outputs.outputs.version_metadata_url }}
       mac_arm64_url: ${{ steps.outputs.outputs.mac_arm64_dmg_url }}
@@ -1412,7 +1412,7 @@ jobs:
     # must remain visible in this job's summary without rolling back or marking
     # an already-published stable release as failed.
     continue-on-error: true
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       actions: write
       contents: read
@@ -1470,7 +1470,7 @@ jobs:
       - build_linux
       - publish
     if: ${{ always() && needs.metadata.outputs.dry_run != 'true' && needs.publish.result != 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

@@ -44,7 +44,7 @@ on:
 
 jobs:
   build-and-push:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       reconciliation: ${{ steps.verify.outputs.reconciliation }}
       version_digest: ${{ steps.verify.outputs.digest }}

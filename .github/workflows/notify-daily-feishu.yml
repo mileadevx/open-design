@@ -41,7 +41,7 @@ jobs:
   resolve:
     name: Resolve build ref
     if: github.repository == 'nexu-io/open-design'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       ref: ${{ steps.pick.outputs.ref }}
       force: ${{ steps.recovery.outputs.force }}
@@ -105,7 +105,7 @@ jobs:
       - resolve
       - build
     if: ${{ !cancelled() && needs.build.outputs.beta_version != '' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout built ref
         uses: actions/checkout@v6.0.2
@@ -163,7 +163,7 @@ jobs:
       - resolve
       - build
     if: ${{ always() && needs.build.result == 'failure' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout trusted notifier
         uses: actions/checkout@v6.0.2

@@ -34,7 +34,7 @@ jobs:
   plan:
     name: Plan release-neutral Terminal scenes
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       run: ${{ steps.convergence.outputs.run }}
       shell_matrix: ${{ steps.topology.outputs.shell_matrix }}
@@ -270,7 +270,7 @@ jobs:
   prepare:
     name: Prepare signed exact content
     needs: [plan, scene]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     environment: standalone-exact-release
     timeout-minutes: 10
     steps:
@@ -427,7 +427,7 @@ jobs:
   publish:
     name: Finalize and publish exact channel
     needs: [plan, distribution]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     environment: standalone-exact-release
     timeout-minutes: 15
     steps:
@@ -660,7 +660,7 @@ jobs:
   activate:
     name: Activate accepted exact channel
     needs: [acceptance]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     environment: standalone-exact-release
     timeout-minutes: 10
     steps:

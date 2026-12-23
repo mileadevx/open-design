@@ -71,7 +71,7 @@ jobs:
   # `if:` that would skip green.
   guard:
     name: validate request
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Assert the dispatch ref is main
         env:
@@ -105,7 +105,7 @@ jobs:
   rollback:
     name: repoint stable latest
     needs: guard
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2

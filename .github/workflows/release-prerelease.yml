@@ -211,7 +211,7 @@ env:
 jobs:
   metadata:
     name: Prepare prerelease metadata
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
       OPEN_DESIGN_PRERELEASE_METADATA_URL: ${{ vars.CLOUDFLARE_R2_RELEASES_PUBLIC_ORIGIN }}/prerelease/latest/metadata.json
@@ -322,7 +322,7 @@ jobs:
     # precisely because nothing may depend on the dispatchers.
     needs: metadata
     if: ${{ needs.metadata.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
       # Read only by the last step, which alerts when the card was not
@@ -1397,7 +1397,7 @@ jobs:
     # Tests never gate delivery on this channel — see build_mac.
     needs: metadata
     if: ${{ vars.ENABLE_STABLE_LINUX == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       smoke_result: ${{ steps.linux_smoke.outcome }}
     env:
@@ -1546,7 +1546,7 @@ jobs:
         needs.build_win.result == 'success' &&
         (needs.build_linux.result == 'success' || needs.build_linux.result == 'skipped')
       }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       version_metadata_url: ${{ steps.outputs.outputs.version_metadata_url }}
       mac_arm64_url: ${{ steps.outputs.outputs.mac_arm64_dmg_url }}
@@ -1738,7 +1738,7 @@ jobs:
         needs.publish.result == 'success' &&
         needs.publish.outputs.version_metadata_url != ''
       }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -1780,7 +1780,7 @@ jobs:
       - build_linux
       - publish
     if: ${{ always() && needs.publish.result != 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GH_TOKEN: ${{ github.token }}
     steps:

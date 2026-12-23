@@ -39,7 +39,7 @@ concurrency:
 jobs:
   validate_inputs:
     name: Validate inputs
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - name: Validate suite
@@ -58,7 +58,7 @@ jobs:
     name: Resolve UI runner profiles
     needs: [validate_inputs]
     if: ${{ github.repository == 'nexu-io/open-design' }}
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, linux, x64]
     outputs:
       runs_on: ${{ steps.runners.outputs.runs_on }}
 
@@ -164,7 +164,7 @@ jobs:
     name: UI P1 (${{ matrix.name }})
     needs: [validate_inputs]
     if: ${{ github.repository == 'nexu-io/open-design' && inputs.suite == 'p0p1' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 45
     strategy:
       fail-fast: false

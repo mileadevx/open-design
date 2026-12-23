@@ -30,6 +30,6 @@ jobs:
   placeholder:
     name: Placeholder
     if: ${{ github.event_name == 'agent_pr_explore_placeholder_never' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - run: echo "agent-pr-explore placeholder only"

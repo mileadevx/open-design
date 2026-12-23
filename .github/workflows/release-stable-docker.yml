@@ -36,7 +36,7 @@ concurrency:
 jobs:
   resolve:
     name: Resolve authoritative stable identity
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -117,7 +117,7 @@ jobs:
     needs:
       - resolve
       - publish_version
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write
